@@ -30,7 +30,11 @@ public static class BehaviourPatternEditorFactory
                     return new MoveDirectionBehaviourStep();
                 }
                 break;
-
+            case SetAttack: // 공격 켜기/끄기
+                {
+                    return new SetAttackehaviourStep();
+                }
+                break;
             case None:
             default:
                 return null;

@@ -32,6 +32,9 @@ public class BehaviourPatternRunner
     public float StepStuckElapsed { get; set; } = 0.0f;
     public float StepElapsed => Time.time - stepStartTime;
 
+    // 공격
+    public Action<bool> SetAttack {  get; private set; }
+
     public void BindingObject(GameObject obj)
     {
         GetPosition = () => obj.transform.position;
@@ -42,6 +45,11 @@ public class BehaviourPatternRunner
     {
         SetDirection = movement.SetDirection;
         TeleportPosition = movement.TeleportPosition;
+    }
+
+    public void BindingAttack(SkillHandler skill)
+    {
+        SetAttack = isOn => { skill.enabled = isOn; };
     }
 
     public void SetPattern(BehaviourPatternSO pattern)

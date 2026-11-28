@@ -5,12 +5,14 @@ using UnityEngine;
 public class ActorController : MonoBehaviour
 {
     protected Movement movement;
+    protected SkillHandler skillHandler;
 
     [SerializeField] protected ActorObject actorObject;
 
     void Awake()
     {
         movement = gameObject.GetComponent<Movement>();
+        skillHandler = gameObject.GetComponent<SkillHandler>();
 
         if (actorObject == null)
         {

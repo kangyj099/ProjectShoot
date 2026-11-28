@@ -34,6 +34,11 @@ public class MonsterController : ActorController
         {
             runner.SetPattern(behaviourPatternData);
         }
+        if (skillHandler != null)
+        {
+            runner.BindingAttack(skillHandler);
+        }
+
     }
 
     protected override void OnUpdate()

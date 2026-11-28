@@ -17,15 +17,15 @@ MonoBehaviour:
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
-  - triggerTime: 3
-    monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
-    pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
-    formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
-  - triggerTime: 9
+  - triggerTime: 10
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
   - triggerTime: 15
+    monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
+    pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
+    formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
+  - triggerTime: 20
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}

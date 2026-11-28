@@ -14,8 +14,8 @@ GameObject:
   - component: {fileID: 6718398923898218129}
   - component: {fileID: -4932053432533136040}
   - component: {fileID: -5418927390987390802}
-  - component: {fileID: 4825679016361758748}
-  - component: {fileID: -3015234822292816944}
+  - component: {fileID: -8714575464242930396}
+  - component: {fileID: 7392792696701803803}
   m_Layer: 9
   m_Name: SampleMonster
   m_TagString: Untagged
@@ -168,7 +168,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87cce2f6ed4604c42bd4afad99618462, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MonsterController
-  actorObject: {fileID: 4825679016361758748}
+  actorObject: {fileID: -8714575464242930396}
 --- !u!114 &-5418927390987390802
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -185,7 +185,7 @@ MonoBehaviour:
   moveSpeed: 5
   direction: {x: 0, y: 0}
   moveLockText: None
---- !u!114 &4825679016361758748
+--- !u!114 &-8714575464242930396
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -196,8 +196,8 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5cdb13c84a1b5cd45b89942fc48d0002, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TestPoolableMonster
---- !u!114 &-3015234822292816944
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterObjectPoolable
+--- !u!114 &7392792696701803803
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -206,9 +206,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 325926599123549238}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4835330430cc3f4c9639a5c8d263b79, type: 3}
+  m_Script: {fileID: 11500000, guid: 3f1cf882cb9d5c148bce5a7af608f78d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  <MaxHPCap>k__BackingField: 0
-  <MaxHP>k__BackingField: 0
-  <CurrentHP>k__BackingField: 0
+  m_EditorClassIdentifier: Assembly-CSharp::SkillHandler
+  muzzle: {fileID: 5265367631249034430}
+  targetLayer:
+    serializedVersion: 2
+    m_Bits: 256
+  defaultSkill: {fileID: 11400000, guid: 7e5ef72676951c947a4fb749141671b3, type: 2}
+  currentSkill: {fileID: 11400000, guid: 7e5ef72676951c947a4fb749141671b3, type: 2}
+  isPlayer: 0

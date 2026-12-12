@@ -7,7 +7,8 @@ public class SpawnFormation : MonoBehaviour
 {
     [SerializeField] private List<Vector3> positions = new List<Vector3>();
 
-    public List<Vector3> Positions => positions;
+    public Vector3 GetPosition(int idx, float angle = 0f) => Quaternion.Euler(0, 0, angle) * positions[idx];   // 쿼터니언이 포지션보다 앞에 들어가야 회전적용이 됨... 반대로 곱하면 오류;;
+    public List<Vector3> Positions { get { return positions; } }
     public int Count => positions.Count;
 
 #if UNITY_EDITOR

@@ -43,13 +43,13 @@ public class MonsterSpawnRunner : MonoBehaviour
             if (stageRunTick >= nextWave.triggerTime)
             {
                 Debug.Log($"몬스터 웨이브 소환: {nextWaveIndex}번째 웨이브, triggerTime={nextWave.triggerTime}");
-                SpawnMonsterWave(nextWave.monsterGroup, nextWave.pattern, nextWave.formation).Forget();
+                SpawnMonsterWave(nextWave.monsterGroup, nextWave.pattern, nextWave.formation, nextWave.formationAngle).Forget();
                 nextWaveIndex++;
             }
         }
     }
 
-    public async UniTaskVoid SpawnMonsterWave(MonsterGroupSO monsterGroup, BehaviourPatternSO behaviourPattern, SpawnFormation spawnFormation)
+    public async UniTaskVoid SpawnMonsterWave(MonsterGroupSO monsterGroup, BehaviourPatternSO behaviourPattern, SpawnFormation spawnFormation, float formationAngle)
     {
         int posGroupIndex = Random.Range(0, SpawnTransformGroups.GroupCount);
         Transform spawnTransform = SpawnTransformGroups.GetRandomTransform(posGroupIndex);
@@ -61,14 +61,17 @@ public class MonsterSpawnRunner : MonoBehaviour
 
         // 그룹 내 몬스터 모두 소환 후 동시에 active
         List<MonsterObject> monsters = new List<MonsterObject>(monsterGroup.monsterList.Count);
-        
+
+
+        // TODO. spawnFormation의 pos를 formationRotation만큼 회전시켜서 소환해야 함.
+        // 소환 몬스터 바라보는 방향을 포메이션 기준 Y-방향
         for (int i = 0; i < monsterGroup.monsterList.Count; i++)
         {
             var monsterData = monsterGroup.monsterList[i];
-            Vector3 position = spawnTransform.position + spawnFormation.Positions[i];
+            Vector3 position = spawnTransform.position + spawnFormation.GetPosition(i, formationAngle);
 
             //몹 비활성화로 담아두기
-            var monster = await SpawnMonster(monsterData, position, spawnTransform.rotation, behaviourPattern);
+            var monster = await SpawnMonster(monsterData, position, formationAngle, behaviourPattern);
             monsters.Add(monster);
             monster.gameObject.SetActive(false);
         }
@@ -80,9 +83,9 @@ public class MonsterSpawnRunner : MonoBehaviour
         }
     }
 
-    public async UniTask<MonsterObject> SpawnMonster(MonsterObjectData monsterPrefab, Vector3 position, Quaternion? rotation = null, BehaviourPatternSO behaviourPattern = null)
+    public async UniTask<MonsterObject> SpawnMonster(MonsterObjectData monsterPrefab, Vector3 position, float angle = 0, BehaviourPatternSO behaviourPattern = null)
     {
-        var rot = rotation ?? Quaternion.identity;
+        var rot = Quaternion.Euler(0, 0, 180 + angle);  // 포메이션 기준 Y-방향 바라보기
 
         var monster = await objectSpawner.SpawnPoolObject(monsterPrefab, position, rot) as MonsterObject;
         if (behaviourPattern != null)

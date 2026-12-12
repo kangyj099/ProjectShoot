@@ -8,6 +8,7 @@ public struct MonsterWave
     public MonsterGroupSO monsterGroup;
     public BehaviourPatternSO pattern;
     public SpawnFormation formation;
+    public float formationAngle;
 }
 
 [CreateAssetMenu(fileName = "StageMonsterWavesSO", menuName = "Scriptable Object/Stage Monster Waves Data")]

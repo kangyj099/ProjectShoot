@@ -15,6 +15,7 @@ public class BehaviourPatternRunner
     BehaviourPatternSO pattern = null;
     public int SequenceIndex { get; private set; } = INVALID_INDEX;
     public int StepIndex { get; private set; } = INVALID_INDEX;
+    public bool IsStepStarted { get; set; }
     public bool IsStepComplete { get; set; }
 
     private IBehaviourStep currentStep = null;
@@ -58,7 +59,7 @@ public class BehaviourPatternRunner
         SequenceIndex = 0;
         StepIndex = 0;
         currentStep = PickCurrentStep();
-        stepStartTime = Time.time;
+        StepReady();
     }
     #endregion
 
@@ -66,6 +67,12 @@ public class BehaviourPatternRunner
     {
         if (currentStep == null)
             return;
+
+        if (!IsStepStarted)
+        {
+            StartStep();
+        }
+
         if (!currentStep.IsFixedStep)
         {
             currentStep.Execute(this);
@@ -79,6 +86,9 @@ public class BehaviourPatternRunner
 
     public void FixedUpdate()
     {
+        if (currentStep == null || !IsStepStarted)
+            return;
+
         if (currentStep.IsFixedStep)
         {
             currentStep.Execute(this);
@@ -102,7 +112,16 @@ public class BehaviourPatternRunner
     {
         stepStartTime = Time.time;
         StepStuckElapsed = 0.0f;
+        IsStepStarted = false;
         IsStepComplete = false;
+    }
+
+    private void StartStep()
+    {
+        stepStartTime = Time.time;
+        StepStuckElapsed = 0.0f;
+        IsStepStarted = true;
+        currentStep?.Start(this);
     }
 
     private void NextStep()
@@ -121,6 +140,5 @@ public class BehaviourPatternRunner
         currentStep = PickCurrentStep();
 
         StepReady();
-        currentStep?.Start(this);
     }
 }

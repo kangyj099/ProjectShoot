@@ -42,6 +42,10 @@ public class Health : MonoBehaviour, ICollisionReceiver
 
     public void TakeDamage(int amount)
     {
+        // 이미 HP가 없는 상태(사망상태)면 대미지를 받지 않는다
+        if (CurrentHP <= 0)
+        { return; }
+
         CurrentHP -= amount;
         if (CurrentHP <= 0)
         {

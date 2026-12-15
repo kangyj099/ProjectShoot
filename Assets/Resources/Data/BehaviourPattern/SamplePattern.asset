@@ -14,9 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BehaviourPatternSO
   sequences:
   - steps:
-    - rid: 5768428774832996422
-    - rid: 5768428973515604037
     - rid: 4200706769638916165
+    - rid: 5768428973515604037
     - rid: 4200706767724216401
     - rid: 5768428774832996421
     - rid: 5768428973515604038
@@ -37,10 +36,6 @@ MonoBehaviour:
       data:
         duration: 3
         direction: {x: 0, y: 1}
-    - rid: 5768428774832996422
-      type: {class: WaitBehaviourStep, ns: , asm: Assembly-CSharp}
-      data:
-        duration: 1
     - rid: 5768428973515604037
       type: {class: SetAttackehaviourStep, ns: , asm: Assembly-CSharp}
       data:

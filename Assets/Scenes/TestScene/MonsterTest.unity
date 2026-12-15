@@ -487,6 +487,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ff1badcf713a4742b4457d3fd07fdef, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  monsterBehaveText: {fileID: 0}
+  monsterController: {fileID: 0}
 --- !u!4 &1687247011
 Transform:
   m_ObjectHideFlags: 0

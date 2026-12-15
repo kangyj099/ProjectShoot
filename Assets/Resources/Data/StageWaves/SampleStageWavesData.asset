@@ -13,19 +13,28 @@ MonoBehaviour:
   m_Name: SampleStageWavesData
   m_EditorClassIdentifier: Assembly-CSharp::StageMonsterWavesSO
   monsterWaves:
-  - triggerTime: 0
+  - triggerTime: 1
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
-  - triggerTime: 10
+    formationAngle: 0
+  - triggerTime: 100
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
-  - triggerTime: 15
+    formationAngle: 270
+  - triggerTime: 100
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
-  - triggerTime: 20
+    formationAngle: 90
+  - triggerTime: 100
     monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
     pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
     formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
+    formationAngle: 180
+  - triggerTime: 100
+    monsterGroup: {fileID: 11400000, guid: 854c2e53716c84f44bcd0610bbd96f83, type: 2}
+    pattern: {fileID: 11400000, guid: b35fc6d23eb268540a30d4aca91ce664, type: 2}
+    formation: {fileID: 1368889292965590856, guid: 4f4655709af77bf4e9747283ad45151c, type: 3}
+    formationAngle: 270

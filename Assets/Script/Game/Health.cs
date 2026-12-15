@@ -9,8 +9,8 @@ public class Health : MonoBehaviour, ICollisionReceiver
 
     public event Action OnDead;
 
-    [field:SerializeField]
-    public int MaxHPCap {  get; private set; }  // 피통 증가 상한
+    [field: SerializeField]
+    public int MaxHPCap { get; private set; }  // 피통 증가 상한
     [field: SerializeField]
     public int MaxHP { get; private set; }  // 피통
     [field: SerializeField]
@@ -32,7 +32,7 @@ public class Health : MonoBehaviour, ICollisionReceiver
 
     public void ModifyMaxHP(int amount)
     {
-        MaxHP = Mathf.Clamp(MaxHP +  amount, 1, MaxHPCap);
+        MaxHP = Mathf.Clamp(MaxHP + amount, 1, MaxHPCap);
     }
 
     public void Heal(int amount)

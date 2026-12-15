@@ -12,7 +12,7 @@ public class PlayerObject : ActorObject
 
         if (HP)
         {
-            HP.SetData(this, playerData.MaxHp, playerData.MaxHp, playerData.MaxHpCap);
+            HP.SetData(this, playerData.MaxHpCap, playerData.MaxHp, playerData.MaxHp);
         }
     }
 

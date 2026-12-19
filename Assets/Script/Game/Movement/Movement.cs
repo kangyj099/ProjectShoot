@@ -45,6 +45,11 @@ public class Movement : MonoBehaviour
     {
         this.direction = direction;
     }
+    public void SetWorldDirection(Vector2 worldDirection)
+    {
+        SetDirection(transform.InverseTransformDirection(worldDirection));
+    }
+
     public void SetArea(MoveArea area)
     {
         movementArea = area;

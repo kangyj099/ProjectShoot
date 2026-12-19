@@ -12,7 +12,7 @@ public class MovePointBehaviourStep : BehaviourStep
     public override void Start(BehaviourPatternRunner runner)
     {
         var direction = (Destination - runner.GetPosition()).normalized;
-        runner.SetDirection(direction);
+        runner.SetWorldDirection(direction);
     }
     protected override void OnExecute(BehaviourPatternRunner runner)
     {

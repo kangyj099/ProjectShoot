@@ -155,6 +155,13 @@ public class BehaviourPatternEditorWindow : EditorWindow
             DrawStep(sequence, i);
         }
 
+        // 모든 스텝이 마우스 놓기를 확인한 뒤에 드래그 상태 초기화
+        if (Event.current.rawType == EventType.MouseUp)
+        {
+            dragSourceIndex = -1;
+            isDragging = false;
+        }
+
         GUILayout.Space(5);
 
         if (GUILayout.Button("+스탭 추가"))
@@ -346,18 +353,15 @@ public class BehaviourPatternEditorWindow : EditorWindow
                 }
                 break;
             case EventType.MouseUp:
-                if (isDragging)
+                if (isDragging && rect.Contains(e.mousePosition))
                 {
-                    int target = index;
-                    if (target != dragSourceIndex)
+                    if (index != dragSourceIndex)
                     {
-                        sequence.MoveStep(dragSourceIndex, target);
+                        sequence.MoveStep(dragSourceIndex, index);
                         Save();
                     }
+                    e.Use();
                 }
-
-                dragSourceIndex = -1;
-                isDragging = false;
                 break;
         }
 

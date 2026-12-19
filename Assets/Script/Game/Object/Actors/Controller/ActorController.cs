@@ -18,14 +18,13 @@ public class ActorController : MonoBehaviour
         {
             Debug.LogError($"{gameObject.name} : ActorController의 actorObject가 할당되지 않았습니다.");
         }
-        actorObject.SubscribeDeath(HandleDead);
 
         OnAwake();
     }
 
     void Start()
     {
-
+        actorObject.SubscribeDeath(HandleDead);
     }
 
     void Update()
@@ -55,7 +54,7 @@ public class ActorController : MonoBehaviour
         Debug.Log($"{gameObject.name}이(가) 사망했습니다.");
 
         // TODO. 애니메이션 재생
-        await UniTask.Delay(1000); // 예시로 1초 대기 (애니메이션 재생 시간)
+        //await UniTask.Delay(1000); // 예시로 1초 대기 (애니메이션 재생 시간)
 
         // BaseObject에서 반환하도록 함
         actorObject.Release();
